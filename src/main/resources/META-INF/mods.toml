@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+    modId="pcbanmod"
+    version="1.0.0"
+    displayName="PC Ban Mod"
+    description='''
+Allows server administrators to ban players by their computer parameters:
+PC name, hardware fingerprint (HWID), OS info, and Minecraft nickname.
+
+Commands:
+  /pcban <player> [reason]        — full ban (nick + PC name + HWID)
+  /pcban add nick <nick> [reason] — ban by nickname only
+  /pcban add pc <value> [reason]  — ban by PC name
+  /pcban add hwid <value> [reason]— ban by hardware ID
+  /pcban remove <id>              — remove ban by ID
+  /pcban list [page]              — list all active bans
+  /pcban info <player>            — show PC info of online player
+'''
+
+[[dependencies.pcbanmod]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.pcbanmod]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
