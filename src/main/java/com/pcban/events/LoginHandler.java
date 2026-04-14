@@ -130,7 +130,7 @@ public class LoginHandler {
         return server != null ? server.getTickCount() : 0L;
     }
 
-    static String buildKickMessage(PCBanEntry entry) {
+    public static String buildKickMessage(PCBanEntry entry) {
         StringBuilder sb = new StringBuilder();
         sb.append("§c§lВы заблокированы на этом сервере!\n\n");
         sb.append("§7Причина: §f").append(entry.getReason() != null ? entry.getReason() : "Не указана").append("\n");
@@ -145,7 +145,7 @@ public class LoginHandler {
         return sb.toString();
     }
 
-    static String formatSeconds(long secs) {
+    public static String formatSeconds(long secs) {
         if (secs <= 0) return "истёк";
         long d = secs / 86400, h = (secs % 86400) / 3600, m = (secs % 3600) / 60, s = secs % 60;
         if (d > 0) return d + "д " + h + "ч";
